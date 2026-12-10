@@ -18,7 +18,8 @@ RUN pip install --no-cache-dir --upgrade pip \
 
 COPY --chown=appuser:appuser . .
 
-RUN pip install --no-cache-dir .
+RUN pip install --no-cache-dir . \
+    && chown -R appuser:appuser /app
 
 USER appuser
 
